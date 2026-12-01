@@ -1,0 +1,156 @@
+{
+  "schema_org": {
+    "type": "DrivingSchool",
+    "priceRange": "$$",
+    "areaServed": "Paranavaí - PR"
+  },
+  "seo": {
+    "titulo": "Autoescola Objetiva | 1ª Habilitação e CNH em Paranavaí - PR",
+    "descricao": "Tire sua CNH (Categorias A e B), adição ou reciclagem no Centro de Paranavaí. Aulas teóricas online, pagamento facilitado e nota 5,0 no Google.",
+    "url_site": "https://denilson48mgok-oss.github.io/autoescola-objetiva",
+    "og_image": "media/og-cover.png"
+  },
+  "hero": {
+    "titulo": "Tire sua CNH em Paranavaí com ensino claro e aulas teóricas online",
+    "subtitulo": "1ª Habilitação (A, B e AB), adição e reciclagem no Centro de Paranavaí. Acompanhamento completo junto ao Detran-PR, pagamento facilitado e nota 5,0 no Google.",
+    "cta_texto": "Simular minha CNH no WhatsApp"
+  },
+  "negocio": {
+    "nome": "Autoescola Objetiva",
+    "nome_oficial": "AUTOESCOLA OBJETIVA",
+    "slogan": "Sua CNH com ensino claro, aulas teóricas online e acompanhamento completo em Paranavaí.",
+    "registro_profissional": "CFC Credenciado Detran-PR",
+    "cnpj": "00.000.000/0001-00",
+    "anos_experiencia": "Referência no Centro de Paranavaí"
+  },
+  "autoridade": [
+    {
+      "destaque": "5,0 ★ no Google",
+      "legenda": "Mais de 130 alunos avaliando com nota máxima"
+    },
+    {
+      "destaque": "Aulas Online",
+      "legenda": "Opção de curso teórico remoto com flexibilidade"
+    },
+    {
+      "destaque": "Pagamento Facilitado",
+      "legenda": "Cartão de crédito, débito e aproximação (NFC)"
+    },
+    {
+      "destaque": "Localização Central",
+      "legenda": "Av. Rio Grande do Norte, com acesso e estacionamento acessível"
+    }
+  ],
+  "contato": {
+    "whatsapp_numero": "554434223535",
+    "whatsapp_mensagem": "Olá! Vim pelo site da Autoescola Objetiva e gostaria de fazer uma simulação para minha CNH.",
+    "telefone_exibicao": "(44) 3422-3535",
+    "email": "contato@autoescolaobjetiva.com.br",
+    "endereco": "Av. Rio Grande do Norte, 1131 - Centro, Paranavaí - PR",
+    "cep": "87701-020",
+    "horario": "Segunda a Sexta, das 08h00 às 11h00 e das 13h00 às 17h40",
+    "horario_schema": "Mo-Fr 08:00-11:00, 13:00-17:40",
+    "mapa_embed_url": "<iframe src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1297.6591047293025!2d-52.46537226508018!3d-23.08485840283076!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x949296672a88653b%3A0x7e50d2aecaf8cf09!2sAUTOESCOLA%20OBJETIVA!5e0!3m2!1spt-BR!2sbr!4v1796046248126!5m2!1spt-BR!2sbr\" width=\"600\" height=\"450\" style=\"border:0;\" allowfullscreen=\"\" loading=\"lazy\" referrerpolicy=\"strict-origin-when-cross-origin\"></iframe>"
+  },
+  "sobre": {
+    "titulo": "Preparação completa para você dirigir com segurança e aprovação",
+    "texto": "Localizada no coração de Paranavaí, a Autoescola Objetiva acompanha cada etapa do seu processo junto ao Detran-PR — desde a abertura do cadastro e exames até as aulas teóricas (com opção online) e práticas de direção. Nossa estrutura conta com acesso facilitado e equipe focada em ensinar sem enrolação.",
+    "diferenciais": [
+      "Suporte completo em todas as etapas administrativas do Detran-PR",
+      "Opção de aulas teóricas online para otimizar sua rotina",
+      "Instrutores pacientes e didática voltada para quem nunca dirigiu",
+      "Ambiente acessível com estacionamento e pagamento no crédito, débito ou NFC"
+    ]
+  },
+  "servicos": [
+    {
+      "titulo": "1ª Habilitação (Categoria A — Moto)",
+      "descricao": "Processo completo para pilotar motocicletas com segurança, incluindo curso teórico e aulas práticas em pista."
+    },
+    {
+      "titulo": "1ª Habilitação (Categoria B — Carro)",
+      "descricao": "Formação completa para motoristas de veículos de passeio, do zero até o exame prático de direção."
+    },
+    {
+      "titulo": "1ª Habilitação (Categorias A + B)",
+      "descricao": "Conquiste as duas categorias no mesmo processo com condições especiais e economia de taxas."
+    },
+    {
+      "titulo": "Adição de Categoria (A ou B)",
+      "descricao": "Já possui CNH de carro ou moto? Inclua a outra categoria sem precisar refazer a prova teórica."
+    },
+    {
+      "titulo": "Reciclagem e Renovação",
+      "descricao": "Regularização rápida de CNH suspensa ou vencida com orientação direta da nossa secretaria."
+    },
+    {
+      "titulo": "Aulas de Direção para Habilitados",
+      "descricao": "Treinamento prático personalizado para quem já tem carteira mas precisa perder o medo de dirigir no trânsito."
+    }
+  ],
+  "pre_triagem": {
+    "titulo": "Simule sua CNH no WhatsApp em 30 segundos",
+    "subtitulo": "Selecione o serviço desejado e seu turno preferido para receber os valores e documentos necessários.",
+    "campos": {
+      "objetivo": [
+        "1ª Habilitação — Carro (B)",
+        "1ª Habilitação — Moto (A)",
+        "1ª Habilitação — Carro + Moto (AB)",
+        "Adição de Categoria",
+        "Reciclagem / Renovação",
+        "Aulas para Habilitados"
+      ],
+      "turno": [
+        "Manhã (08h às 11h)",
+        "Tarde (13h às 17h40)",
+        "Aulas Teóricas Online"
+      ]
+    },
+    "template_mensagem": "Olá! Vim pelo site da Autoescola Objetiva. Tenho interesse em: {objetivo} | Preferência: {turno}. Gostaria de saber valores e como funciona."
+  },
+  "depoimentos": {
+    "nota_media": "5.0",
+    "total_avaliacoes": "131",
+    "link_google_maps": "COLE_AQUI_O_LINK_DA_FICHA_DO_GOOGLE",
+    "itens": [
+      {
+        "autor": "Ana Beatriz Siqueira",
+        "texto": "Tive uma experiência excelente na autoescola! Desde o início fui muito bem atendida, e todo o processo foi organizado e tranquilo. A professora Thaís foi maravilhosa, muito paciente, atenciosa e passou bastante confiança durante as aulas.\n\nUm grande diferencial é poder praticar no local onde acontece a prova prática. Isso fez toda a diferença para mim, porque ajudou muito na confiança e na familiaridade com o percurso no dia do exame.\n\nRecomendo a autoescola para quem procura um ensino de qualidade e profissionais comprometidos. Muito obrigada a toda a equipe!\n🥰🥰🥰"
+      },
+      {
+        "autor": "Viviane Coelho",
+        "texto": "Oque falar da Auto Escola Objetiva simplesmente tdo de bom,fui bem recepcionada,super educados e comprometidos,super indico pois os professores e em particular a minha instrutora Thais que ensina com muito bem e tem uma calma que transparesse....muito obgada por tudo e graças a Deus e a vcs consegui hj no dia 15/10 tirar minha carteira B de inclusão 👏😊"
+      },
+      {
+        "autor": "Isadora Heidemann",
+        "texto": "Atendimento muito bom, com uma equipe atenciosa. Agradeço especialmente à minha instrutora, Thaís, por toda a paciência, dedicação e suporte durante o processo. Treinamos pelas mesmas ruas da prova, o que me deu muito mais confiança. Recomendo muito a autoescola e essa instrutora maravilhosa!"
+      }
+    ]
+  },
+  "midia": {
+    "logo": "",
+    "logo_alt": "Logotipo Autoescola Objetiva",
+    "logo_fundo_claro": true,
+    "hero_imagem": "media/hero-autoescola.webp",
+    "hero_alt": "Interior de carro de passeio com motorista ao volante em via urbana (imagem ilustrativa de prévia)",
+    "hero_credito": "Foto ilustrativa de prévia: Courtney Recker / CC0 via Wikimedia Commons"
+  },
+  "faq": [
+    {
+      "pergunta": "Quais documentos preciso levar para iniciar a 1ª habilitação?",
+      "resposta": "Basta apresentar RG ou documento oficial com foto, CPF e um comprovante de residência recente em Paranavaí ou região. Nossa equipe orienta todo o agendamento da biometria e exames."
+    },
+    {
+      "pergunta": "Posso fazer as aulas teóricas de forma online?",
+      "resposta": "Sim. Oferecemos a modalidade de aulas teóricas remotas conforme as normas vigentes, permitindo que você acompanhe o conteúdo de casa com horário agendado."
+    },
+    {
+      "pergunta": "Quanto tempo leva para tirar a primeira CNH?",
+      "resposta": "O prazo médio varia entre 45 e 90 dias, dependendo da sua disponibilidade para realizar os exames médicos, as 45 horas/aula teóricas e as aulas práticas."
+    },
+    {
+      "pergunta": "Quais são as formas de pagamento aceitas?",
+      "resposta": "Aceitamos cartões de crédito, cartões de débito e pagamento por aproximação (NFC), com opções de parcelamento para facilitar sua matrícula."
+    }
+  ]
+}

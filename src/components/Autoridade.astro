@@ -1,0 +1,116 @@
+---
+import { site } from '../lib/site';
+
+const items = site.autoridade;
+---
+
+<section class="autoridade" aria-label="Indicadores de atuação">
+  <div class="container">
+    <div class="autoridade-grid">
+      {items.map((item) => {
+        const parts = item.destaque.split('★');
+        return (
+          <div class="autoridade-item">
+            <span class="autoridade-valor">
+              {parts.map((part, idx) => (
+                <>
+                  {part}
+                  {idx < parts.length - 1 && <span class="autoridade-star">★</span>}
+                </>
+              ))}
+            </span>
+            <span class="autoridade-rotulo">{item.legenda}</span>
+          </div>
+        );
+      })}
+    </div>
+  </div>
+</section>
+
+<style>
+  .autoridade {
+    background-color: var(--color-surface-alt);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .autoridade-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .autoridade-item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .autoridade-item:last-child {
+    border-bottom: none;
+  }
+
+  .autoridade-valor {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-ink);
+  }
+
+  .autoridade-star {
+    color: var(--color-accent);
+  }
+
+  .autoridade-rotulo {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.45;
+    color: var(--color-ink-muted);
+  }
+
+  @media (min-width: 600px) and (max-width: 899px) {
+    .autoridade-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .autoridade-item {
+      padding: var(--space-3);
+    }
+
+    .autoridade-item:nth-child(odd) {
+      padding-left: 0;
+      border-right: 1px solid var(--color-border);
+    }
+
+    .autoridade-item:nth-child(even) {
+      padding-right: 0;
+    }
+
+    .autoridade-item:nth-last-child(-n + 2) {
+      border-bottom: none;
+    }
+  }
+
+  @media (min-width: 900px) {
+    .autoridade-grid {
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    }
+
+    .autoridade-item {
+      padding: var(--space-4) var(--space-3);
+      border-bottom: none;
+      border-right: 1px solid var(--color-border);
+    }
+
+    .autoridade-item:first-child {
+      padding-left: 0;
+    }
+
+    .autoridade-item:last-child {
+      padding-right: 0;
+      border-right: none;
+    }
+  }
+</style>

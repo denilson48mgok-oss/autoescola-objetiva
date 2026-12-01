@@ -1,0 +1,38 @@
+:root {
+  /* Paleta Editorial Limpa — Autoescola Objetiva */
+  --color-bg: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f3f1ed;
+  --color-dark: #1c1917;
+  --color-dark-surface: #292524;
+  --color-ink: #1c1917;
+  --color-ink-muted: #57534e;
+  --color-ink-on-dark: #fafaf9;
+  --color-ink-on-dark-muted: #d6d3d1;
+  --color-border: #e7e5e4;
+  --color-border-dark: #44403c;
+  --color-accent: #b82929;
+  --color-accent-hover: #991f1f;
+  --color-cta: #1c1917;
+  --color-cta-hover: #292524;
+
+  /* Tipografia */
+  --font-heading: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Espaçamento e Container */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.5rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  --container-max: 1120px;
+
+  /* Geometria e Elevação */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-card: 0 4px 20px -2px rgba(28, 25, 23, 0.06);
+}

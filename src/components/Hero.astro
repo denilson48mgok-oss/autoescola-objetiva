@@ -1,0 +1,214 @@
+---
+import { site, toggles, niche, resolveAsset } from '../lib/site';
+
+const heroFacts = [
+  site.negocio.registro_profissional,
+  site.schema_org.areaServed,
+  !niche.isLegal && site.depoimentos.nota_media
+    ? `Nota ${site.depoimentos.nota_media.replace('.', ',')} ★ no Google`
+    : '',
+].filter(Boolean);
+
+const heroImgSrc = resolveAsset(site.midia.hero_imagem);
+const showHeroImage =
+  toggles.hero_imagem === true && Boolean(site.midia.hero_imagem) && Boolean(heroImgSrc);
+const heroSeal =
+  site.negocio.anos_experiencia || site.negocio.registro_profissional || site.schema_org.areaServed;
+---
+
+<section class:list={['hero', { 'hero--single': !showHeroImage }]} id="topo">
+  <div class:list={['container', 'hero-grid', { 'hero-grid--single': !showHeroImage }]}>
+    <div class="hero-content">
+      {heroSeal && <p class="hero-seal">{heroSeal}</p>}
+      <h1>{site.hero.titulo}</h1>
+      {site.hero.subtitulo && <p class="hero-summary">{site.hero.subtitulo}</p>}
+
+      {site.contato.whatsapp_url && (
+        <div class="hero-actions">
+          <a
+            href={site.contato.whatsapp_url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary"
+          >
+            {site.hero.cta_texto}
+          </a>
+        </div>
+      )}
+
+      {heroFacts.length > 0 && (
+        <ul class="hero-facts" aria-label="Informações de destaque">
+          {heroFacts.map((fact) => (
+            <li>{fact}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+
+    {showHeroImage && (
+      <div class="hero-media">
+        <img
+          src={heroImgSrc}
+          alt={site.midia.hero_alt}
+          width="1280"
+          height="853"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  @keyframes heroEnter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hero {
+    background-color: var(--color-dark);
+    color: var(--color-ink-on-dark);
+    border-bottom: 3px solid var(--color-accent);
+    padding-block: var(--space-4);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: center;
+    animation: heroEnter 0.45s ease-out both;
+  }
+
+  .hero-content {
+    min-width: 0;
+  }
+
+  .hero-grid--single .hero-content {
+    max-width: 760px;
+  }
+
+  .hero-seal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-ink-on-dark-muted);
+    margin-bottom: var(--space-2);
+  }
+
+  .hero-seal::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .hero-content h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.875rem, 4vw, 2.875rem);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+    color: var(--color-ink-on-dark);
+    margin-bottom: var(--space-3);
+  }
+
+  .hero-summary {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+    color: var(--color-ink-on-dark-muted);
+    max-width: 60ch;
+    margin-bottom: var(--space-4);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  .hero-actions:last-child {
+    margin-bottom: 0;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.875rem 1.5rem;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-ink-on-dark);
+    background-color: var(--color-accent);
+    border: 1px solid var(--color-accent);
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-primary:hover,
+  .btn-primary:focus-visible {
+    background-color: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+  }
+
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-3);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border-dark);
+    font-size: 0.875rem;
+    color: var(--color-ink-on-dark-muted);
+  }
+
+  .hero-facts li {
+    position: relative;
+  }
+
+  .hero-media {
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--color-border-dark);
+    background-color: var(--color-dark-surface);
+  }
+
+  .hero-media img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    display: block;
+  }
+
+  @media (min-width: 860px) {
+    .hero {
+      padding-block: var(--space-5);
+    }
+
+    .hero-grid:not(.hero-grid--single) {
+      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+      gap: var(--space-5);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .hero-grid {
+      animation: none;
+    }
+  }
+</style>

@@ -1,0 +1,63 @@
+---
+import '../styles/reset.css';
+import '../styles/tokens.css';
+import { site, toggles, schemaOrg } from '../lib/site';
+
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Autoridade from '../components/Autoridade.astro';
+import Sobre from '../components/Sobre.astro';
+import Servicos from '../components/Servicos.astro';
+import Convenios from '../components/Convenios.astro';
+import Depoimentos from '../components/Depoimentos.astro';
+import PreTriagem from '../components/PreTriagem.astro';
+import Faq from '../components/Faq.astro';
+import Mapa from '../components/Mapa.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<!doctype html>
+<html lang="pt-BR" data-type="service">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <title>{site.seo.titulo}</title>
+    {site.seo.descricao && <meta name="description" content={site.seo.descricao} />}
+    {site.seo.url_site && <link rel="canonical" href={site.seo.url_site} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={site.seo.titulo} />
+    {site.seo.descricao && <meta property="og:description" content={site.seo.descricao} />}
+    {site.seo.url_site && <meta property="og:url" content={site.seo.url_site} />}
+    {site.seo.og_image_url && <meta property="og:image" content={site.seo.og_image_url} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json" set:html={JSON.stringify(schemaOrg)} />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+    <Header isHome={true} />
+    <main id="conteudo-principal">
+      <Hero />
+      {toggles.barra_autoridade && <Autoridade />}
+      {toggles.sobre && <Sobre />}
+      {toggles.servicos && <Servicos />}
+      {toggles.convenios && <Convenios />}
+      {toggles.depoimentos && <Depoimentos />}
+      {toggles.pre_triagem_whatsapp && <PreTriagem />}
+      {toggles.faq && <Faq />}
+      {toggles.mapa && <Mapa />}
+    </main>
+    <Footer />
+  </body>
+</html>

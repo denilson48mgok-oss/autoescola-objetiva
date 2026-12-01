@@ -1,0 +1,258 @@
+---
+import { site, navItems, withBase, resolveAsset } from '../lib/site';
+
+interface Props {
+  isHome?: boolean;
+  darkBg?: boolean;
+}
+
+const { isHome = true, darkBg = false } = Astro.props;
+const logoSrc = resolveAsset(site.midia.logo);
+---
+
+<header class:list={['site-header', { 'site-header--dark': darkBg }]}>
+  <div class="container header-inner">
+    <div class="brand">
+      <a href={isHome ? '#topo' : withBase()} class="brand-link" aria-label={site.negocio.nome}>
+        {logoSrc ? (
+          <span class="brand-stack">
+            {darkBg && site.midia.logo_fundo_claro ? (
+              <span class="brand-logo-wrap">
+                <img src={logoSrc} alt={site.midia.logo_alt} class="brand-logo" />
+              </span>
+            ) : (
+              <img src={logoSrc} alt={site.midia.logo_alt} class="brand-logo" />
+            )}
+            {site.negocio.registro_profissional && (
+              <span class="brand-reg">{site.negocio.registro_profissional}</span>
+            )}
+          </span>
+        ) : (
+          <>
+            <span class="brand-monogram" aria-hidden="true">{site.midia.logo_iniciais}</span>
+            <span class="brand-text">
+              <span class="brand-name">{site.negocio.nome}</span>
+              {site.negocio.registro_profissional && (
+                <span class="brand-reg">{site.negocio.registro_profissional}</span>
+              )}
+            </span>
+          </>
+        )}
+      </a>
+    </div>
+
+    {navItems.length > 0 && (
+      <nav class="site-nav" aria-label="Navegação principal">
+        {navItems.map((item) => (
+          <a href={isHome ? `#${item.id}` : item.href}>{item.label}</a>
+        ))}
+      </nav>
+    )}
+
+    {site.contato.whatsapp_url && (
+      <a
+        href={site.contato.whatsapp_url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="header-cta"
+      >
+        WhatsApp
+      </a>
+    )}
+  </div>
+</header>
+
+<style>
+  .site-header {
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .site-header--dark {
+    background-color: var(--color-dark);
+    color: var(--color-ink-on-dark);
+    border-bottom-color: var(--color-border-dark);
+  }
+
+  .header-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-block: 0.875rem;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+
+  .brand-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .brand-text,
+  .brand-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .brand-logo-wrap {
+    background: #ffffff;
+    padding: 6px 12px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+  }
+
+  .brand-logo {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+  }
+
+  .brand-monogram {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-sm);
+    background-color: var(--color-accent);
+    color: var(--color-ink-on-dark);
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 800;
+    letter-spacing: 0.02em;
+    flex-shrink: 0;
+  }
+
+  .brand-name {
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--color-ink);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+
+  .site-header--dark .brand-name {
+    color: var(--color-ink-on-dark);
+  }
+
+  .brand-reg {
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--color-ink-muted);
+    white-space: nowrap;
+  }
+
+  .site-header--dark .brand-reg {
+    color: var(--color-ink-on-dark-muted);
+  }
+
+  .site-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: clamp(0.75rem, 1.8vw, 1.5rem);
+    min-width: 0;
+  }
+
+  .site-nav a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-ink);
+    padding-block: 0.375rem;
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.15s ease, color 0.15s ease;
+    white-space: nowrap;
+  }
+
+  .site-header--dark .site-nav a {
+    color: var(--color-ink-on-dark);
+  }
+
+  .site-nav a:hover,
+  .site-nav a:focus-visible {
+    color: var(--color-cta);
+    border-bottom-color: var(--color-cta);
+  }
+
+  .site-header--dark .site-nav a:hover,
+  .site-header--dark .site-nav a:focus-visible {
+    color: var(--color-accent);
+    border-bottom-color: var(--color-accent);
+  }
+
+  .header-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.625rem 1.125rem;
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--color-surface);
+    background-color: var(--color-cta);
+    border: 1px solid var(--color-cta);
+    border-radius: var(--radius-sm);
+    white-space: nowrap;
+    flex-shrink: 0;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .header-cta:hover,
+  .header-cta:focus-visible {
+    background-color: var(--color-cta-hover);
+    border-color: var(--color-cta-hover);
+  }
+
+  @media (max-width: 960px) {
+    .header-inner {
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      padding-block: var(--space-2);
+    }
+
+    .brand {
+      flex: 1 1 auto;
+    }
+
+    .site-nav {
+      order: 3;
+      width: 100%;
+      flex-wrap: wrap;
+      padding-top: var(--space-1);
+      border-top: 1px solid var(--color-border);
+      gap: 0.25rem var(--space-2);
+    }
+
+    .site-header--dark .site-nav {
+      border-top-color: var(--color-border-dark);
+    }
+
+    .site-nav a {
+      font-size: 0.9375rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .brand-reg {
+      white-space: normal;
+    }
+  }
+</style>

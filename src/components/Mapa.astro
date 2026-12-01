@@ -1,0 +1,218 @@
+---
+import { site } from '../lib/site';
+
+const { schema_org, contato, negocio } = site;
+---
+
+<section class="mapa-section" id="localizacao">
+  <div class="container mapa-grid">
+    <div class="mapa-info">
+      <h2>Localização e Atendimento</h2>
+      {schema_org.areaServed && (
+        <p class="mapa-cidades">
+          Atendimento presencial em {schema_org.areaServed}.
+        </p>
+      )}
+      {contato.horario && (
+        <p class="mapa-meta-info">
+          <strong>Horário:</strong> {contato.horario}
+        </p>
+      )}
+      {contato.telefone_exibicao && (
+        <p class="mapa-meta-info">
+          <strong>Telefone:</strong> {contato.telefone_exibicao}
+        </p>
+      )}
+    </div>
+
+    <div class="mapa-card">
+      {contato.endereco && <p class="mapa-endereco">{contato.endereco}</p>}
+      {contato.cep && <p class="mapa-cep">CEP: {contato.cep}</p>}
+
+      {contato.mapa_embed_url && (
+        <div class="mapa-embed">
+          <iframe
+            src={contato.mapa_embed_url}
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title={`Mapa de ${negocio.nome}`}
+            allowfullscreen
+          ></iframe>
+        </div>
+      )}
+
+      {(contato.mapa_link_url || contato.whatsapp_url) && (
+        <div class="mapa-actions">
+          {contato.mapa_link_url && (
+            <a
+              href={contato.mapa_link_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mapa-link"
+            >
+              Abrir endereço no Google Maps
+            </a>
+          )}
+          {contato.whatsapp_url && (
+            <a
+              href={contato.whatsapp_url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mapa-wa-link"
+            >
+              Falar no WhatsApp
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .mapa-section {
+    padding-block: var(--space-5);
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .mapa-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  .mapa-section h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-2);
+  }
+
+  .mapa-cidades {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-ink-muted);
+    max-width: 55ch;
+  }
+
+  .mapa-meta-info {
+    margin: 0 0 var(--space-1);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-ink-muted);
+  }
+
+  .mapa-meta-info strong {
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .mapa-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-3);
+  }
+
+  .mapa-endereco {
+    margin: 0 0 0.25rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--color-ink);
+  }
+
+  .mapa-cep {
+    margin: 0 0 var(--space-2);
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--color-ink-muted);
+  }
+
+  .mapa-embed {
+    margin-bottom: var(--space-2);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+  }
+
+  .mapa-embed iframe {
+    display: block;
+    width: 100%;
+    height: 240px;
+    border: 0;
+  }
+
+  .mapa-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .mapa-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.625rem 1rem;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-ink);
+    background-color: var(--color-surface-alt);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .mapa-link:hover,
+  .mapa-link:focus-visible {
+    border-color: var(--color-ink);
+  }
+
+  .mapa-wa-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.625rem 1.125rem;
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-surface);
+    background-color: var(--color-cta);
+    border: 1px solid var(--color-cta);
+    border-radius: var(--radius-sm);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .mapa-wa-link:hover,
+  .mapa-wa-link:focus-visible {
+    background-color: var(--color-cta-hover);
+    border-color: var(--color-cta-hover);
+  }
+
+  @media (min-width: 860px) {
+    .mapa-section {
+      padding-block: var(--space-6);
+    }
+
+    .mapa-grid {
+      grid-template-columns: 5fr 6fr;
+      gap: var(--space-5);
+      align-items: center;
+    }
+
+    .mapa-card {
+      padding: var(--space-4);
+    }
+  }
+</style>

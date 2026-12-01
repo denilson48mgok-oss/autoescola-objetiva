@@ -1,0 +1,104 @@
+---
+import { site } from '../lib/site';
+
+const { sobre } = site;
+---
+
+<section class="sobre" id="sobre">
+  <div class="container sobre-grid">
+    <div class="sobre-heading">
+      <h2>{sobre.titulo}</h2>
+    </div>
+    <div class="sobre-body">
+      {sobre.paragrafos.map((paragrafo) => (
+        <p>{paragrafo}</p>
+      ))}
+      {sobre.diferenciais && sobre.diferenciais.length > 0 && (
+        <ul class="sobre-diferenciais">
+          {sobre.diferenciais.map((dif) => (
+            <li>{dif}</li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .sobre {
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+  }
+
+  .sobre-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .sobre-heading h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  .sobre-body {
+    max-width: 65ch;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .sobre-body p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--color-ink-muted);
+  }
+
+  .sobre-diferenciais {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-2) 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+
+  .sobre-diferenciais li {
+    position: relative;
+    padding-left: var(--space-3);
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--color-ink);
+  }
+
+  .sobre-diferenciais li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0.5em;
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-accent);
+    border-radius: 50%;
+  }
+
+  @media (min-width: 860px) {
+    .sobre {
+      padding-block: var(--space-6);
+    }
+
+    .sobre-grid {
+      grid-template-columns: 4fr 6fr;
+      gap: var(--space-5);
+      align-items: start;
+    }
+  }
+</style>

@@ -1,0 +1,11 @@
+{
+  "hero_imagem": true,
+  "barra_autoridade": true,
+  "sobre": true,
+  "servicos": true,
+  "convenios": false,
+  "pre_triagem_whatsapp": true,
+  "depoimentos": true,
+  "faq": true,
+  "mapa": true
+}

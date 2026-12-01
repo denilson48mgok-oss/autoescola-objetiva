@@ -1,0 +1,134 @@
+---
+import { site } from '../lib/site';
+
+const { servicos_destaque, servicos_titulo, servicos } = site;
+---
+
+<section class="servicos-section" id="servicos">
+  <div class="container">
+    {servicos_destaque && (
+      <div class="servicos-destaque-wrapper">
+        <div class="section-header">
+          <h2>{servicos_destaque.titulo}</h2>
+          <p class="section-desc">{servicos_destaque.descricao}</p>
+        </div>
+        <div class="servicos-grid destaque-grid">
+          {servicos_destaque.itens.map((item) => (
+            <article class="servico-card destaque-card">
+              <h3>{item.titulo}</h3>
+              <p>{item.descricao}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    )}
+
+    <div class="section-header principal-header">
+      <h2>{servicos_titulo}</h2>
+    </div>
+
+    <div class="servicos-grid">
+      {servicos.map((item) => (
+        <article class="servico-card">
+          <h3>{item.titulo}</h3>
+          <p>{item.descricao}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .servicos-section {
+    padding-block: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+    background-color: var(--color-bg);
+  }
+
+  .servicos-destaque-wrapper {
+    margin-bottom: var(--space-6);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .section-header {
+    max-width: 68ch;
+    margin-bottom: var(--space-4);
+  }
+
+  .principal-header {
+    margin-top: var(--space-5);
+  }
+
+  .section-header h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  .section-desc {
+    margin: var(--space-2) 0 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-ink-muted);
+  }
+
+  .servicos-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .servico-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-top: 3px solid var(--color-accent);
+    border-radius: var(--radius-md);
+    padding: var(--space-3);
+    box-shadow: var(--shadow-card);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+
+  .destaque-card {
+    border-top-color: var(--color-cta);
+  }
+
+  .servico-card h3 {
+    font-family: var(--font-heading);
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-1);
+  }
+
+  .servico-card p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-ink-muted);
+  }
+
+  @media (min-width: 640px) {
+    .servicos-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 900px) {
+    .servicos-section {
+      padding-block: var(--space-6);
+    }
+
+    .servicos-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>

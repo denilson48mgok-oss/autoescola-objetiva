@@ -1,0 +1,161 @@
+---
+import { site } from '../lib/site';
+
+const { nota_media, total_avaliacoes, link_google_maps, itens } = site.depoimentos;
+const notaFormatada = nota_media ? nota_media.replace('.', ',') : '';
+---
+
+<section class="depoimentos-section" id="depoimentos">
+  <div class="container">
+    <div class="depoimentos-header">
+      <h2>Avaliações de Clientes</h2>
+
+      {notaFormatada && total_avaliacoes && (
+        <div class="google-summary">
+          <div class="google-rating">
+            <span class="rating-score">{notaFormatada} ★</span>
+            <span class="rating-count">{total_avaliacoes} avaliações verificadas no Google</span>
+          </div>
+          {link_google_maps && (
+            <a
+              href={link_google_maps}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="google-link"
+            >
+              Ver avaliações no Google Maps
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+
+    {itens.length > 0 && (
+      <div class="depoimentos-grid">
+        {itens.map((item) => (
+          <blockquote class="depoimento-card">
+            <p>{item.texto}</p>
+            <footer>{item.autor}</footer>
+          </blockquote>
+        ))}
+      </div>
+    )}
+  </div>
+</section>
+
+<style>
+  .depoimentos-section {
+    padding-block: var(--space-5);
+    background-color: var(--color-bg);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .depoimentos-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .depoimentos-section h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--color-ink);
+    margin: 0;
+  }
+
+  .google-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+  }
+
+  .google-rating {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-2);
+  }
+
+  .rating-score {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  .rating-count {
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: var(--color-ink-muted);
+  }
+
+  .google-link {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-cta);
+    padding: 0.5rem 0.875rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface-alt);
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .google-link:hover,
+  .google-link:focus-visible {
+    color: var(--color-cta-hover);
+    border-color: var(--color-cta-hover);
+  }
+
+  .depoimentos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+
+  .depoimento-card {
+    margin: 0;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-2);
+  }
+
+  .depoimento-card p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: var(--color-ink-muted);
+  }
+
+  .depoimento-card footer {
+    font-family: var(--font-heading);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  @media (min-width: 860px) {
+    .depoimentos-section {
+      padding-block: var(--space-6);
+    }
+  }
+</style>

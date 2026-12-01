@@ -1,0 +1,132 @@
+---
+import '../styles/reset.css';
+import '../styles/tokens.css';
+import { site, withBase } from '../lib/site';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+const pageTitle = `Política de Privacidade | ${site.negocio.nome}`;
+const identLine = [site.negocio.nome, site.negocio.registro_profissional].filter(Boolean).join(' — ');
+const pageDescription = `Política de Privacidade e conformidade com a LGPD (Lei nº 13.709/2018) de ${site.negocio.nome}${
+  site.negocio.registro_profissional ? ` (${site.negocio.registro_profissional})` : ''
+}.`;
+---
+
+<!doctype html>
+<html lang="pt-BR" data-type="service">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="page-type" content="service" />
+    <meta name="site-kind" content="other" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="robots" content="noindex, follow" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#conteudo-principal">Pular para o conteúdo principal</a>
+    <Header isHome={false} />
+    <main id="conteudo-principal" class="container privacidade">
+      <article class="privacidade__card">
+        <h1>Política de Privacidade</h1>
+        <p class="privacidade__meta">{identLine}</p>
+
+        <section>
+          <h2>1. Natureza do site e ausência de rastreamento</h2>
+          <p>
+            Este site tem caráter informativo e institucional. Ele é publicado de forma estática, não utiliza cookies de rastreamento, ferramentas invasivas de análise de comportamento ou banco de dados próprio para coleta de informações de visitantes.
+          </p>
+        </section>
+
+        <section>
+          <h2>2. Pré-triagem e encaminhamento para WhatsApp</h2>
+          <p>
+            A ferramenta de pré-triagem disponível na página inicial apenas organiza as opções selecionadas diretamente no navegador do visitante e abre o WhatsApp oficial{site.contato.telefone_exibicao ? ` (${site.contato.telefone_exibicao})` : ''}. Nenhuma informação preenchida é enviada a servidores próprios nem armazenada em <code>LocalStorage</code> ou cookies.
+          </p>
+        </section>
+
+        <section>
+          <h2>3. Tratamento de dados pessoais (LGPD)</h2>
+          <p>{site.privacidade.tratamento}</p>
+        </section>
+
+        <p class="privacidade__voltar">
+          <a href={withBase()}>Voltar para a página inicial</a>
+        </p>
+      </article>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  .privacidade {
+    padding-block: var(--space-5) var(--space-6);
+  }
+
+  .privacidade__card {
+    max-width: 72ch;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+  }
+
+  .privacidade__card h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.75rem, 3vw, 2.25rem);
+    font-weight: 800;
+    color: var(--color-ink);
+    margin-bottom: var(--space-1);
+  }
+
+  .privacidade__meta {
+    color: var(--color-ink-muted);
+    font-size: 0.95rem;
+    margin-bottom: var(--space-4);
+    padding-bottom: var(--space-2);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .privacidade__card section + section {
+    margin-top: var(--space-3);
+  }
+
+  .privacidade__card h2 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--color-ink);
+    margin-bottom: var(--space-1);
+  }
+
+  .privacidade__card p {
+    font-family: var(--font-body);
+    color: var(--color-ink);
+  }
+
+  .privacidade__voltar {
+    margin-top: var(--space-4);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+
+  .privacidade__voltar a {
+    color: var(--color-cta);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .privacidade__voltar a:hover,
+  .privacidade__voltar a:focus-visible {
+    color: var(--color-cta-hover);
+  }
+</style>

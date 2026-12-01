@@ -1,0 +1,233 @@
+---
+import { site } from '../lib/site';
+
+const { pre_triagem, contato, hero } = site;
+const ctaTexto = hero.cta_texto || 'Continuar no WhatsApp';
+---
+
+<section class="pre-triagem" id="simulacao">
+  <div class="container pre-triagem-grid">
+    <div class="pre-triagem-intro">
+      <h2>{pre_triagem.titulo}</h2>
+      {pre_triagem.subtitulo && <p>{pre_triagem.subtitulo}</p>}
+    </div>
+
+    <div class="pre-triagem-box">
+      <form
+        id="pre-triagem-form"
+        data-wa={contato.whatsapp_numero}
+        data-template={pre_triagem.template_mensagem}
+        data-fallback-msg={contato.whatsapp_mensagem}
+      >
+        {pre_triagem.campos.map((campo) => (
+          <div class="field">
+            <label for={`pt-${campo.id}`}>{campo.label}</label>
+            <select id={`pt-${campo.id}`} name={campo.id} data-field={campo.id}>
+              {campo.opcoes.map((opcao) => (
+                <option value={opcao}>{opcao}</option>
+              ))}
+            </select>
+          </div>
+        ))}
+
+        <button type="submit" class="btn-submit">
+          {ctaTexto}
+        </button>
+      </form>
+
+      {contato.whatsapp_url && (
+        <p class="fallback-link">
+          Prefere contato direto?{' '}
+          <a href={contato.whatsapp_url} target="_blank" rel="noopener noreferrer">
+            Abrir WhatsApp ({contato.telefone_exibicao})
+          </a>
+        </p>
+      )}
+      {contato.whatsapp_url && (
+        <noscript>
+          <p class="fallback-link">
+            <a href={contato.whatsapp_url} target="_blank" rel="noopener noreferrer">
+              Clique aqui para continuar no WhatsApp ({contato.telefone_exibicao}).
+            </a>
+          </p>
+        </noscript>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('pre-triagem-form');
+  if (form instanceof HTMLFormElement) {
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const wa = form.dataset.wa || '';
+      if (!wa) return;
+
+      const template = form.dataset.template || '';
+      const fallbackMsg = form.dataset.fallbackMsg || '';
+      const values = new Map<string, string>();
+      const pairs: string[] = [];
+
+      form.querySelectorAll('select[data-field]').forEach((el) => {
+        if (el instanceof HTMLSelectElement) {
+          const fieldId = el.dataset.field;
+          if (fieldId) {
+            values.set(fieldId.toLowerCase(), el.value);
+            pairs.push(`${fieldId}: ${el.value}`);
+          }
+        }
+      });
+
+      let msg = '';
+      if (template) {
+        msg = template.replace(/\{([^}]+)\}/g, (match, rawKey) => {
+          const key = String(rawKey).trim().toLowerCase();
+          return values.has(key) ? values.get(key) || '' : match;
+        });
+      } else if (pairs.length > 0) {
+        msg = pairs.join(' | ');
+      } else {
+        msg = fallbackMsg;
+      }
+
+      if (!msg) msg = fallbackMsg;
+      window.open(
+        `https://wa.me/${wa}?text=${encodeURIComponent(msg)}`,
+        '_blank',
+        'noopener,noreferrer'
+      );
+    });
+  }
+</script>
+
+<style>
+  .pre-triagem {
+    background-color: var(--color-surface-alt);
+    border-bottom: 1px solid var(--color-border);
+    padding-block: var(--space-5);
+  }
+
+  .pre-triagem-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .pre-triagem-intro {
+    max-width: 58ch;
+  }
+
+  .pre-triagem-intro h2 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-ink);
+    margin: 0 0 var(--space-2);
+  }
+
+  .pre-triagem-intro p {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.65;
+    color: var(--color-ink-muted);
+  }
+
+  .pre-triagem-box {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-card);
+    padding: var(--space-3);
+  }
+
+  form {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+
+  label {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  select {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.625rem 0.875rem;
+    font-family: var(--font-body);
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+  }
+
+  .btn-submit {
+    margin-top: var(--space-1);
+    width: 100%;
+    min-height: 48px;
+    padding: 0.875rem 1.25rem;
+    font-family: var(--font-heading);
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--color-surface);
+    background-color: var(--color-cta);
+    border: 1px solid var(--color-cta);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  .btn-submit:hover,
+  .btn-submit:focus-visible {
+    background-color: var(--color-cta-hover);
+    border-color: var(--color-cta-hover);
+  }
+
+  .fallback-link {
+    margin: var(--space-2) 0 0;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--color-ink-muted);
+  }
+
+  .fallback-link a {
+    color: var(--color-cta);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .fallback-link a:hover,
+  .fallback-link a:focus-visible {
+    color: var(--color-cta-hover);
+  }
+
+  @media (min-width: 860px) {
+    .pre-triagem {
+      padding-block: var(--space-6);
+    }
+
+    .pre-triagem-grid {
+      grid-template-columns: 5fr 6fr;
+      gap: var(--space-5);
+      align-items: center;
+    }
+
+    .pre-triagem-box {
+      padding: var(--space-4);
+    }
+  }
+</style>
